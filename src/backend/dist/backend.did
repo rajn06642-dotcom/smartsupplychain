@@ -1,0 +1,143 @@
+type UserRole = 
+ variant {
+   Admin;
+   Analyst;
+   Manager;
+   Viewer;
+ };
+type UserProfile = 
+ record {
+   activityLog: vec ActivityLog;
+   email: text;
+   id: text;
+   joinDate: text;
+   lastLogin: text;
+   name: text;
+   role: UserRole;
+ };
+type ShipmentStatus = 
+ variant {
+   AtPort;
+   AtWarehouse;
+   Delayed;
+   Delivered;
+   InTransit;
+ };
+type Shipment = 
+ record {
+   cargo: text;
+   carrier: text;
+   coordinates: Coordinates;
+   currentLocation: text;
+   delayRisk: DelayRisk;
+   destination: text;
+   eta: text;
+   id: text;
+   origin: text;
+   status: ShipmentStatus;
+   weight: text;
+ };
+type RouteWaypoint = 
+ record {
+   eta: text;
+   location: text;
+ };
+type RouteOptions = 
+ record {
+   alternatives: vec Route;
+   currentRoute: Route;
+   selectedRouteId: text;
+   shipmentId: text;
+ };
+type Route = 
+ record {
+   cost: text;
+   distance: text;
+   estimatedTime: text;
+   id: text;
+   isAiOptimized: bool;
+   isCurrent: bool;
+   name: text;
+   riskScore: float64;
+   waypoints: vec RouteWaypoint;
+ };
+type RegionShipmentCount = 
+ record {
+   count: nat;
+   region: text;
+ };
+type MonthlyKpi = 
+ record {
+   delayedShipments: nat;
+   disruptionCount: nat;
+   month: text;
+   onTimeDeliveryPct: float64;
+   totalShipments: nat;
+ };
+type DisruptionByType = 
+ record {
+   count: nat;
+   disruptionType: text;
+ };
+type DelayRisk = 
+ variant {
+   Critical;
+   High;
+   Low;
+   Medium;
+ };
+type Coordinates = 
+ record {
+   lat: float64;
+   lng: float64;
+ };
+type Analytics = 
+ record {
+   avgOnTimeDeliveryPct: float64;
+   disruptionsByType: vec DisruptionByType;
+   monthlyKpis: vec MonthlyKpi;
+   shipmentsByRegion: vec RegionShipmentCount;
+   totalActiveShipments: nat;
+   totalAlerts: nat;
+ };
+type AlertType = 
+ variant {
+   CustomsHold;
+   EquipmentFailure;
+   PortDelay;
+   StrikeAction;
+   Traffic;
+   Weather;
+ };
+type AlertSeverity = 
+ variant {
+   Critical;
+   High;
+   Low;
+   Medium;
+ };
+type Alert = 
+ record {
+   alertType: AlertType;
+   description: text;
+   id: text;
+   location: text;
+   resolved: bool;
+   severity: AlertSeverity;
+   shipmentId: text;
+   timestamp: int;
+ };
+type ActivityLog = 
+ record {
+   action: text;
+   details: text;
+   timestamp: int;
+ };
+service : {
+  acceptRoute: (shipmentId: text, routeId: text) -> ();
+  getAlerts: () -> (vec Alert) query;
+  getAnalytics: () -> (Analytics) query;
+  getRoutes: (shipmentId: text) -> (opt RouteOptions) query;
+  getShipments: () -> (vec Shipment) query;
+  getUserProfile: () -> (UserProfile) query;
+}

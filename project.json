@@ -1,0 +1,24 @@
+{
+  "overview": "A dark futuristic logistics intelligence platform with an immersive 3D scrollytelling landing page, real-time shipment tracking, disruption alerts, AI route optimization, and deep analytics — inspired by the cinematic aesthetic of terminal-industries.com.",
+  "features": [
+    "3D rotating globe with scroll-driven scene transitions",
+    "Live shipment tracking dashboard with KPI cards and auto-refresh",
+    "Real-time disruption alerts with severity filtering",
+    "AI route optimization with visual comparison",
+    "Deep analytics with recharts visualizations",
+    "Dark futuristic glassmorphic UI with glow effects and animated gradients",
+    "Fully functional navigation across 6 pages"
+  ],
+  "category": "logistics",
+  "tags": [
+    "logistics",
+    "supply-chain",
+    "3d",
+    "dark-theme",
+    "dashboard",
+    "analytics",
+    "threejs",
+    "scrollytelling"
+  ],
+  "last_updated": "2026-04-18T16:19:38.618Z"
+}

@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Satoshi";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    --background: 0.99 0.005 260;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.45 0.2 265;
+    --primary-foreground: 0.98 0.005 265;
+
+    --secondary: 0.95 0.01 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.95 0.01 260;
+    --muted-foreground: 0.5 0.01 260;
+
+    --accent: 0.45 0.2 265;
+    --accent-foreground: 0.98 0.005 265;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.45 0.2 265;
+
+    --chart-1: 0.7 0.25 190;
+    --chart-2: 0.65 0.22 280;
+    --chart-3: 0.6 0.2 350;
+    --chart-4: 0.75 0.18 100;
+    --chart-5: 0.55 0.24 25;
+
+    --sidebar: 0.98 0.0 0;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.45 0.2 265;
+    --sidebar-primary-foreground: 0.98 0.005 265;
+    --sidebar-accent: 0.95 0.01 260;
+    --sidebar-accent-foreground: 0.25 0.01 260;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.45 0.2 265;
+  }
+
+  .dark {
+    --background: 0.08 0.02 255;
+    --foreground: 0.95 0.005 255;
+    --card: 0.12 0.02 255;
+    --card-foreground: 0.95 0.005 255;
+    --popover: 0.14 0.02 255;
+    --popover-foreground: 0.95 0.005 255;
+
+    /* Muted platinum accent — restrained, not vibrant */
+    --primary: 0.88 0.01 255;
+    --primary-foreground: 0.08 0.02 255;
+
+    --secondary: 0.16 0.02 255;
+    --secondary-foreground: 0.85 0.005 255;
+    --muted: 0.16 0.02 255;
+    --muted-foreground: 0.6 0.005 255;
+
+    --accent: 0.88 0.01 255;
+    --accent-foreground: 0.08 0.02 255;
+
+    --destructive: 0.62 0.24 22;
+    --destructive-foreground: 0.95 0.005 255;
+
+    --border: 0.2 0.02 255;
+    --input: 0.2 0.02 255;
+    --ring: 0.88 0.01 255;
+
+    --chart-1: 0.88 0.01 255;
+    --chart-2: 0.65 0.22 280;
+    --chart-3: 0.6 0.2 350;
+    --chart-4: 0.75 0.18 100;
+    --chart-5: 0.62 0.24 22;
+
+    --sidebar: 0.1 0.02 255;
+    --sidebar-foreground: 0.95 0.005 255;
+    --sidebar-primary: 0.88 0.01 255;
+    --sidebar-primary-foreground: 0.08 0.02 255;
+    --sidebar-accent: 0.16 0.02 255;
+    --sidebar-accent-foreground: 0.85 0.005 255;
+    --sidebar-border: 0.2 0.02 255;
+    --sidebar-ring: 0.88 0.01 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: none;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  /* Typography */
+  .tracking-terminal {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  /* Clean surfaces with minimal borders */
+  .glass {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .glass-dark {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .glass-panel {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  /* Subtle border highlights on hover */
+  .glow-accent {
+    @apply border border-border;
+  }
+
+  .glow-hover {
+    @apply transition-all duration-300;
+  }
+  .glow-hover:hover {
+    @apply border-accent;
+  }
+
+  .glow-text {
+    @apply text-foreground;
+  }
+
+  .glow-text-sm {
+    @apply text-foreground;
+  }
+
+  /* Elevation */
+  .elevation-1 {
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.4), 0 1px 2px oklch(0 0 0 / 0.3);
+  }
+
+  .elevation-2 {
+    box-shadow: 0 4px 16px oklch(0 0 0 / 0.5), 0 2px 8px oklch(0 0 0 / 0.4);
+  }
+
+  .elevation-3 {
+    box-shadow: 0 8px 32px oklch(0 0 0 / 0.6), 0 4px 16px oklch(0 0 0 / 0.5);
+  }
+
+  /* Transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Scan line effect */
+  .scan-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.03) 2px,
+      oklch(0 0 0 / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Cyber border */
+  .cyber-border {
+    @apply border border-border;
+  }
+  .cyber-border::before {
+    content: none;
+  }
+
+  /* Status colors */
+  .status-critical {
+    color: oklch(0.62 0.24 22);
+  }
+  .status-high {
+    color: oklch(0.7 0.2 45);
+  }
+  .status-medium {
+    color: oklch(0.82 0.18 95);
+  }
+  .status-low {
+    color: oklch(0.72 0.21 192);
+  }
+  .status-online {
+    color: oklch(0.75 0.18 142);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.09 0.025 255);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.28 0.025 255);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.35 0.02 255);
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Satoshi";
+    src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+    font-display: swap;
+  }
+}

@@ -1,0 +1,88 @@
+// Version: 1.0.0
+type AlertSeverity__611659183 = {#Critical; #High; #Low; #Medium};
+type AlertType__1022437099 =
+  {
+    #CustomsHold;
+    #EquipmentFailure;
+    #PortDelay;
+    #StrikeAction;
+    #Traffic;
+    #Weather
+  };
+type Alert__607610635 =
+  {
+    alertType : AlertType__1022437099;
+    description : Text;
+    id : Text;
+    location : Text;
+    resolved : Bool;
+    severity : AlertSeverity__611659183;
+    shipmentId : Text;
+    timestamp : Int
+  };
+type Coordinates__204897215 = {lat : Float; lng : Float};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DelayRisk__97136319 = {#Critical; #High; #Low; #Medium};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RouteOptions__1047430895 =
+  {
+    alternatives : [Route__359719741];
+    currentRoute : Route__359719741;
+    selectedRouteId : Text;
+    shipmentId : Text
+  };
+type RouteWaypoint__492194814 = {eta : Text; location : Text};
+type Route__359719741 =
+  {
+    cost : Text;
+    distance : Text;
+    estimatedTime : Text;
+    id : Text;
+    isAiOptimized : Bool;
+    isCurrent : Bool;
+    name : Text;
+    riskScore : Float;
+    waypoints : [RouteWaypoint__492194814]
+  };
+type ShipmentStatus__920686463 =
+  {#AtPort; #AtWarehouse; #Delayed; #Delivered; #InTransit};
+type Shipment__303952542 =
+  {
+    cargo : Text;
+    carrier : Text;
+    coordinates : Coordinates__204897215;
+    currentLocation : Text;
+    delayRisk : DelayRisk__97136319;
+    destination : Text;
+    eta : Text;
+    id : Text;
+    origin : Text;
+    status : ShipmentStatus__920686463;
+    weight : Text
+  };
+actor {
+  stable alerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alert__607610635]];
+      var elementIndex : Nat__490723111
+    };
+  stable routeOptions :
+    {
+      var root : Node__46230540<Text, RouteOptions__1047430895>;
+      var size : Nat__490723111
+    };
+  stable shipments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Shipment__303952542]];
+      var elementIndex : Nat__490723111
+    }
+};
